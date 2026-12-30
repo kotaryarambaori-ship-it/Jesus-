@@ -1,40 +1,59 @@
-# Rinku Kotarya — Developer Portfolio
+# Rinku Kotarya — Portfolio Website
 
-A responsive, colourful single-page portfolio website for GitHub Pages.
+Full-stack portfolio built with HTML/CSS/JavaScript, Node.js + Express and Render PostgreSQL.
 
-## Included
-- Responsive long-scroll portfolio: Home, About, Skills, Services, Projects, Process, Gallery and Contact.
-- Animated multicolour heading and rotating typewriter line.
-- WhatsApp floating action button and direct chat link.
-- Profile photo preview from the device gallery.
-- Supabase-ready email/password admin login, media gallery upload and contact enquiry storage.
+## Render Web Service settings
 
-## Publish the frontend
-1. Open repository **Settings → Pages**.
-2. Select **Deploy from a branch**, branch `main`, folder `/ (root)`, then Save.
-3. Your site will be published at `https://kotaryarambaori-ship-it.github.io/Jesus-/` after GitHub Pages finishes.
+- Repository: `kotaryarambaori-ship-it/Jesus-`
+- Branch: `main`
+- Runtime / Language: **Node**
+- Root Directory: leave blank
+- Build Command: `npm install`
+- Start Command: `npm start`
+- Health Check Path: `/api/health`
 
-## Connect the real backend (required for permanent online uploads)
-The frontend alone cannot securely provide a database or permanent media storage. Connect a Supabase project:
+## Environment variables
 
-1. Create a project at https://supabase.com/ (free tier availability and limits are controlled by Supabase).
-2. In Supabase **Project Settings → API**, copy the Project URL and the **anon/public** key.
-3. Open `index.html` in GitHub and edit the constants near the bottom:
-   - `SUPABASE_URL`
-   - `SUPABASE_ANON_KEY`
-   - `ADMIN_EMAIL` (the email you will use for admin login)
-4. In Supabase **Authentication → Users**, create your admin user with that email and a strong password. Do not put the password in website code.
-5. In Supabase **SQL Editor**, run the contents of `supabase-setup.sql`.
-6. In **Storage**, create a bucket named `portfolio-media` and make it public so visitors can view portfolio media. The SQL file adds admin-only upload/delete policies.
-7. Reload the published site, open the Gallery section, sign in with the admin email/password and select photos or videos from your phone gallery.
+Set these in Render → your Web Service → Environment:
 
-## Important security notes
-- Never put a Supabase `service_role` key or database password in frontend code. Only the anon/public key belongs in the browser.
-- The SQL policies restrict media writes and message reads to the configured admin email. Replace `ADMIN_EMAIL_HERE` in the SQL with the same admin email before running it.
-- Public visitors can submit contact enquiries. Protect against spam before advertising the form widely.
-- A photo selected in the hero area is only a local preview; gallery uploads are the permanent online media workflow.
-- The listed project names are showcase placeholders. Add only accurate project details and live links.
-- The WhatsApp number currently uses the contact number supplied for this portfolio; verify it before launch.
+| Key | Value |
+|---|---|
+| `NODE_ENV` | `production` |
+| `DATABASE_URL` | Render PostgreSQL **Internal Database URL** |
+| `ADMIN_EMAIL` | Your chosen admin email |
+| `ADMIN_PASSWORD` | A strong, unique admin password |
+| `JWT_SECRET` | A random secret of at least 32 characters |
 
-## Current status
-Frontend files are committed to GitHub. The backend is **not yet connected** until you complete the Supabase setup above. GitHub Pages hosting is also not enabled automatically by this commit.
+Do not commit real passwords, database URLs, or secrets to GitHub. Do not use the External Database URL when the web service and database are in the same Render region. Keep the PostgreSQL database and web service in the same region.
+
+## Features
+
+- Responsive long-scroll portfolio and animated text.
+- WhatsApp contact link.
+- Admin-only sign-in using Render environment variables.
+- Admin photo/video gallery upload, listing and delete.
+- Profile photo upload from phone gallery.
+- Public contact form; enquiries saved in PostgreSQL.
+- Admin enquiry inbox and delete.
+- Projects loaded from PostgreSQL with admin create/edit/delete.
+- Database tables are created automatically when the server starts.
+
+## Media storage note
+
+For simplicity, uploaded media bytes are stored in PostgreSQL (`BYTEA`) with a **15 MB per-file limit**. This works for modest portfolio photos and short clips, but storing many or large videos in a relational database is not ideal and can increase database usage quickly. For a large public video library, use dedicated object storage later.
+
+## Deploy steps
+
+1. Create a Render **Web Service** connected to this repository and select **Node** (not Docker).
+2. Enter the Build and Start commands above.
+3. Add all five environment variables. Copy the Internal Database URL from your Render PostgreSQL database page; never paste it into GitHub or chat.
+4. Click **Create Web Service** / **Deploy** and wait for the deploy to finish.
+5. Open `https://YOUR-SERVICE.onrender.com/api/health`. It should return `{"ok":true,"database":"connected"}`.
+6. Open the service URL, sign in from the Gallery admin panel and test uploads/contact form/projects.
+
+## Security
+
+- Admin password is stored only as a Render environment variable (not in browser code or GitHub).
+- JWT tokens expire after 12 hours.
+- Never expose the PostgreSQL URL, database password, JWT secret or admin password.
+- Public enquiries are validated server-side. Admin routes require a valid signed token.
