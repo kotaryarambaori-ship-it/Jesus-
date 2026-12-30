@@ -8,30 +8,101 @@
 <section id="about" class="section"><div class="wrap"><div class="eyebrow">A little introduction</div><h2>About <span class="gradient">Me</span></h2><p class="lead">I'm Rinku Kotarya, a software, website and app developer. I enjoy shaping ideas into clear, engaging and practical digital products. My goal is to build experiences that look beautiful and work smoothly on phones and computers.</p><div class="cards"><article class="card"><div class="emoji">📍</div><h3>From</h3><p>Panduwa, Bara, Prayagraj, Uttar Pradesh</p></article><article class="card"><div class="emoji">💻</div><h3>Currently Working</h3><p>Rajkot / Morbi, Gujarat</p></article><article class="card"><div class="emoji">🤝</div><h3>Open to Work</h3><p>Websites, software and app development projects.</p></article></div></div></section>
 <section id="skills" class="section"><div class="wrap"><div class="eyebrow">What I work with</div><h2>Skills & <span class="gradient">Expertise</span></h2><p class="lead">A growing toolkit for designing, building and improving digital products.</p><div class="chips"><span class="chip">Frontend Development</span><span class="chip">Backend Integration</span><span class="chip">Database Concepts</span><span class="chip">Responsive Design</span><span class="chip">UI / UX</span><span class="chip">Web Applications</span><span class="chip">App Prototyping</span><span class="chip">Deployment</span></div></div></section>
 <section id="services" class="section"><div class="wrap"><div class="eyebrow">How I can help</div><h2>My <span class="gradient">Services</span></h2><div class="cards"><article class="card"><div class="emoji">🌐</div><h3>Website Development</h3><p>Modern, mobile-friendly business and personal websites with clear navigation and strong presentation.</p></article><article class="card"><div class="emoji">📱</div><h3>App Development</h3><p>Plan and build useful app experiences, from interface concepts to connected web applications.</p></article><article class="card"><div class="emoji">⚙️</div><h3>Software Solutions</h3><p>Practical digital tools, dashboards and workflows designed around real-world needs.</p></article></div></div></section>
-<section id="projects" class="section"><div class="wrap"><div class="eyebrow">Selected work</div><h2>Featured <span class="gradient">Projects</span></h2><p class="lead">A few project names to showcase. Add verified descriptions, screenshots and live links from the admin area when ready.</p><div class="projects"><article class="project"><h3>🌾 Kisan-Sathi</h3><p>Farmer-focused web app concept.</p></article><article class="project"><h3>📒 Udhari-Khata</h3><p>Digital credit and record-keeping app concept.</p></article><article class="project"><h3>✨ Tact</h3><p>Website project showcase.</p></article></div></div></section>
+<section id="projects" class="section"><div class="wrap"><div class="eyebrow">Selected work</div><h2>Featured <span class="gradient">Projects</span></h2><p class="lead">A few project names to showcase. Add verified descriptions, screenshots and live links from the admin area when ready.</p><div class="projects" id="projectsGrid"></div></div></section>
 <section class="section"><div class="wrap"><div class="eyebrow">Simple and transparent</div><h2>My Work <span class="gradient">Process</span></h2><div class="cards steps"><div class="step"><h3>Understand</h3><p>Discuss your goal, audience and must-have features.</p></div><div class="step"><h3>Design</h3><p>Plan the layout, content and user journey.</p></div><div class="step"><h3>Build & Improve</h3><p>Develop, test on mobile and desktop, then refine.</p></div></div></div></section>
-<section id="gallery" class="section"><div class="wrap"><div class="eyebrow">Photos & videos</div><h2>My <span class="gradient">Gallery</span></h2><p class="lead">Admin login ke baad gallery se photos aur videos upload kar sakte hain. Public gallery yahan dikhegi.</p><div id="galleryGrid" class="gallery"></div><div id="adminPanel" class="admin"><h3>Admin login & media upload</h3><div id="loginBox"><label for="adminEmail">Admin email</label><input id="adminEmail" class="field" type="email" autocomplete="username" placeholder="Your admin email"><label for="adminPassword">Password</label><input id="adminPassword" class="field" type="password" autocomplete="current-password" placeholder="Your password"><button class="btn" id="loginBtn" type="button">Admin login</button><button class="btn alt" id="logoutBtn" type="button">Logout</button></div><p class="lead">Login ke baad gallery se media upload kar sakte hain.</p><input id="mediaFiles" class="field" type="file" accept="image/*,video/*" multiple aria-label="Select photos or videos"><button class="btn" id="uploadBtn" type="button">Upload selected media</button><div id="uploadStatus" class="notice">Backend not configured yet. Add Supabase project settings in app.js to enable secure online uploads.</div></div></div></section>
+<section id="gallery" class="section"><div class="wrap"><div class="eyebrow">Photos & videos</div><h2>My <span class="gradient">Gallery</span></h2><p class="lead">Admin login ke baad gallery se photos aur videos upload kar sakte hain. Public gallery yahan dikhegi.</p><div id="galleryGrid" class="gallery"></div><div id="adminPanel" class="admin"><h3>Admin login & media upload</h3><div id="loginBox"><label for="adminEmail">Admin email</label><input id="adminEmail" class="field" type="email" autocomplete="username" placeholder="Your admin email"><label for="adminPassword">Password</label><input id="adminPassword" class="field" type="password" autocomplete="current-password" placeholder="Your password"><button class="btn" id="loginBtn" type="button">Admin login</button><button class="btn alt" id="logoutBtn" type="button">Logout</button></div><div id="adminTools" class="hidden"><p class="lead">Admin tools: upload media, manage projects and read enquiries.</p><h3>Upload profile photo / gallery media</h3><input id="mediaFiles" class="field" type="file" accept="image/*,video/*" multiple aria-label="Select photos or videos"><button class="btn" id="uploadBtn" type="button">Upload selected media</button><div id="uploadStatus" class="notice">Sign in to manage your website.</div><hr><h3>Add a project</h3><input id="projectTitle" class="field" placeholder="Project title"><input id="projectLink" class="field" placeholder="Project link (optional)"><textarea id="projectDescription" class="field" rows="3" placeholder="Project description"></textarea><button class="btn" id="addProjectBtn" type="button">Add project</button><h3>Enquiries inbox</h3><div id="enquiriesList"></div></div></div></div></section>
 <section id="contact" class="section"><div class="wrap"><div class="contact"><div class="eyebrow">Let's talk</div><h2>Have a project in <span class="gradient">mind?</span></h2><p>Tell me what you want to build. You can also contact me directly on WhatsApp.</p><form id="contactForm"><label for="name">Your name</label><input class="field" id="name" required placeholder="Enter your name"><label for="email">Email</label><input class="field" id="email" type="email" placeholder="Enter your email"><label for="message">Project details</label><textarea class="field" id="message" rows="4" required placeholder="Tell me about your project"></textarea><button class="btn" type="submit">Send enquiry</button><div id="contactStatus" role="status"></div></form><p><strong>Location:</strong> Rajkot / Morbi, Gujarat • Prayagraj, Uttar Pradesh</p><a class="btn alt" href="https://wa.me/919336178418?text=Hello%20Rinku%2C%20I%20want%20to%20discuss%20a%20project" target="_blank" rel="noopener">WhatsApp Chat</a></div></div></section>
 </main><footer><div class="wrap">© <span id="year"></span> Rinku Kotarya • Built with creativity and purpose.</div></footer><a class="wa" href="https://wa.me/919336178418" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">◉</a>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// BACKEND SETUP: create a Supabase project, enable Email/Password Auth, create a public storage bucket named "portfolio-media",
-// and create a "messages" table. Paste your project URL and anon key below. Keep service_role keys private and NEVER put them here.
-const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY";
-const ADMIN_EMAIL = "ADD_YOUR_ADMIN_EMAIL";
-const BUCKET = "portfolio-media";
-const backendReady = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
-let supabaseClient = null;
-if(backendReady && window.supabase) supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-const roles=["Websites that feel alive.","Apps made for real needs.","Ideas turned into digital products."];let ri=0,ci=0,forward=true;
-setInterval(()=>{const el=document.getElementById("typing");if(!el)return;const s=roles[ri];ci+=forward?1:-1;el.textContent=s.slice(0,ci);if(ci>=s.length)forward=false;if(ci<=0){forward=true;ri=(ri+1)%roles.length}},85);
-document.getElementById("year").textContent=new Date().getFullYear();
-document.getElementById("localPhoto").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);document.getElementById("photoPreview").innerHTML='<img alt="Selected profile photo preview" style="max-width:180px;max-height:180px;border-radius:18px;margin-top:12px" src="'+u+'">'});
-const status=document.getElementById("uploadStatus"),panel=document.getElementById("adminPanel");
-async function refreshGallery(){if(!supabaseClient)return;const {data,error}=await supabaseClient.storage.from(BUCKET).list("",{limit:100,sortBy:{column:"created_at",order:"desc"}});if(error){status.textContent=error.message;return}const grid=document.getElementById("galleryGrid");grid.innerHTML="";for(const f of data||[]){const {data:u}=supabaseClient.storage.from(BUCKET).getPublicUrl(f.name);const video=/\.(mp4|webm|mov)$/i.test(f.name);const card=document.createElement("div");card.className="media";const el=document.createElement(video?"video":"img");el.src=u.publicUrl;if(video)el.controls=true;else el.alt="Portfolio gallery image";card.appendChild(el);grid.appendChild(card)}}
-document.getElementById("loginBtn").addEventListener("click",async()=>{if(!supabaseClient){status.textContent="Supabase configuration missing.";return}const {data,error}=await supabaseClient.auth.signInWithPassword({email:document.getElementById("adminEmail").value,password:document.getElementById("adminPassword").value});if(error){status.textContent=error.message;return}if(data.user.email!==ADMIN_EMAIL){await supabaseClient.auth.signOut();status.textContent="This account is not the configured admin.";return}status.textContent="Admin login successful.";await init()});document.getElementById("logoutBtn").addEventListener("click",async()=>{if(supabaseClient)await supabaseClient.auth.signOut();await init()});\nasync function init(){if(!supabaseClient){status.textContent="Backend not configured. Add Supabase URL, anon key and admin email in app.js; follow README.md.";return}const {data}=await supabaseClient.auth.getSession();const session=data.session;panel.classList.toggle("hidden",!session||session.user.email!==ADMIN_EMAIL);if(session&&session.user.email===ADMIN_EMAIL)status.textContent="Admin signed in. Select media to upload.";await refreshGallery()}
-document.getElementById("uploadBtn").addEventListener("click",async()=>{if(!supabaseClient){status.textContent="Backend settings missing. Configure Supabase first.";return}const {data}=await supabaseClient.auth.getSession();if(!data.session||data.session.user.email!==ADMIN_EMAIL){status.textContent="Admin login required. Use Supabase Auth dashboard or add a login page before upload.";return}const files=[...document.getElementById("mediaFiles").files];if(!files.length){status.textContent="Please choose photos or videos.";return}for(const f of files){const safe=Date.now()+"-"+f.name.replace(/[^a-zA-Z0-9._-]/g,"_");const {error}=await supabaseClient.storage.from(BUCKET).upload(safe,f,{upsert:false,contentType:f.type});if(error){status.textContent=error.message;return}}status.textContent="Upload complete.";await refreshGallery()});
-document.getElementById("contactForm").addEventListener("submit",async e=>{e.preventDefault();const payload={name:document.getElementById("name").value,email:document.getElementById("email").value,message:document.getElementById("message").value,created_at:new Date().toISOString()};if(!supabaseClient){document.getElementById("contactStatus").textContent="Backend setup pending. Please use WhatsApp for now.";return}const {error}=await supabaseClient.from("messages").insert(payload);document.getElementById("contactStatus").textContent=error?error.message:"Thank you! Your enquiry has been sent.";if(!error)e.target.reset()});
-init();
+const API = "/api";
+let adminToken = localStorage.getItem("rk_admin_token") || "";
+const $ = id => document.getElementById(id);
+const authHeaders = () => adminToken ? { Authorization: "Bearer " + adminToken } : {};
+async function api(path, options={}) {
+  const headers = { ...(options.headers || {}), ...authHeaders() };
+  if (options.body && !(options.body instanceof FormData)) headers["Content-Type"]="application/json";
+  const response = await fetch(API + path, { ...options, headers });
+  const data = response.status === 204 ? null : await response.json().catch(()=>({}));
+  if (!response.ok) throw new Error(data.error || "Request failed (" + response.status + ")");
+  return data;
+}
+const roles=["Websites that feel alive.","Apps made for real needs.","Ideas turned into digital products."];
+let ri=0,ci=0,forward=true;
+setInterval(()=>{const el=$("typing");if(!el)return;const s=roles[ri];ci+=forward?1:-1;el.textContent=s.slice(0,ci);if(ci>=s.length)forward=false;if(ci<=0){forward=true;ri=(ri+1)%roles.length}},85);
+$("year").textContent=new Date().getFullYear();
+function showStatus(message,isError=false){$("uploadStatus").textContent=message;$("uploadStatus").style.color=isError?"#ffb4b4":"#ffe4a1";}
+async function loadProfile(){try{const p=await api("/profile");if(p.url){const box=$("photoPreview");box.innerHTML="";const img=document.createElement("img");img.src=p.url;img.alt="Rinku Kotarya profile photo";img.style="max-width:180px;max-height:180px;border-radius:18px;margin-top:12px";box.appendChild(img)}}catch(e){console.warn(e)}}
+$("localPhoto").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const url=URL.createObjectURL(f);$("photoPreview").innerHTML="";
+  const img=document.createElement("img");img.src=url;img.alt="Selected profile photo preview";img.style="max-width:180px;max-height:180px;border-radius:18px;margin-top:12px";$("photoPreview").appendChild(img);
+  if(adminToken){const fd=new FormData();fd.append("files",f);fd.append("kind","profile");try{await api("/media",{method:"POST",body:fd});showStatus("Profile photo uploaded.");await loadProfile()}catch(err){showStatus(err.message,true)}}
+  else showStatus("Photo preview only. Admin login karke photo select karein.");
+});
+async function loadGallery(){
+  try{const items=await api("/media");const grid=$("galleryGrid");grid.innerHTML="";
+    for(const item of items){const card=document.createElement("div");card.className="media";
+      const el=document.createElement(item.media_kind==="video"?"video":"img");el.src="/api/media/"+item.id+"/file";
+      if(item.media_kind==="video")el.controls=true;else el.alt=item.filename;
+      card.appendChild(el);
+      if(adminToken){const del=document.createElement("button");del.className="btn alt";del.type="button";del.textContent="Delete";del.onclick=async()=>{if(!confirm("Delete this media?"))return;try{await api("/media/"+item.id,{method:"DELETE"});await loadGallery()}catch(e){showStatus(e.message,true)}};card.appendChild(del)}
+      grid.appendChild(card);
+    }
+  }catch(e){showStatus(e.message,true)}
+}
+async function loadProjects(){
+  try{const items=await api("/projects");const grid=$("projectsGrid");grid.innerHTML="";
+    for(const item of items){const card=document.createElement("article");card.className="project";
+      const title=document.createElement("h3");title.textContent=item.title;
+      const desc=document.createElement("p");desc.textContent=item.description;
+      card.append(title,desc);
+      if(item.link){const a=document.createElement("a");a.href=item.link;a.target="_blank";a.rel="noopener";a.textContent="View project ↗";a.style="margin-top:10px";card.appendChild(a)}
+      if(adminToken){const actions=document.createElement("div");actions.style="display:flex;gap:8px;margin-top:12px";
+        const edit=document.createElement("button");edit.className="btn alt";edit.textContent="Edit";edit.onclick=async()=>{const newTitle=prompt("Project title",item.title);if(newTitle===null)return;const newDesc=prompt("Project description",item.description);if(newDesc===null)return;const newLink=prompt("Project link",item.link||"");if(newLink===null)return;try{await api("/projects/"+item.id,{method:"PUT",body:JSON.stringify({title:newTitle,description:newDesc,link:newLink})});await loadProjects()}catch(e){showStatus(e.message,true)}};
+        const del=document.createElement("button");del.className="btn alt";del.textContent="Delete";del.onclick=async()=>{if(!confirm("Delete this project?"))return;try{await api("/projects/"+item.id,{method:"DELETE"});await loadProjects()}catch(e){showStatus(e.message,true)}};
+        actions.append(edit,del);card.appendChild(actions)}
+      grid.appendChild(card);
+    }
+  }catch(e){console.warn(e)}
+}
+async function loadEnquiries(){
+  if(!adminToken)return;
+  try{const items=await api("/enquiries");const box=$("enquiriesList");box.innerHTML="";
+    if(!items.length){box.textContent="No enquiries yet.";return}
+    for(const item of items){const card=document.createElement("div");card.className="card";card.style.marginBottom="10px";
+      const h=document.createElement("h3");h.textContent=item.name+" • "+(item.email||"No email");
+      const p=document.createElement("p");p.textContent=item.message;
+      const date=document.createElement("small");date.textContent=new Date(item.created_at).toLocaleString();
+      const del=document.createElement("button");del.className="btn alt";del.textContent="Delete enquiry";del.onclick=async()=>{if(!confirm("Delete this enquiry?"))return;try{await api("/enquiries/"+item.id,{method:"DELETE"});await loadEnquiries()}catch(e){showStatus(e.message,true)}};
+      card.append(h,p,date,document.createElement("br"),del);box.appendChild(card)}
+  }catch(e){showStatus(e.message,true)}
+}
+async function updateAdminUI(){
+  $("adminTools").classList.toggle("hidden",!adminToken);
+  $("loginBtn").classList.toggle("hidden",!!adminToken);
+  $("logoutBtn").classList.toggle("hidden",!adminToken);
+  $("adminEmail").disabled=!!adminToken;$("adminPassword").classList.toggle("hidden",!!adminToken);
+  if(adminToken){try{await api("/auth/me");showStatus("Admin signed in. Uploads and management are enabled.");await loadEnquiries();await loadGallery();await loadProjects()}catch(e){adminToken="";localStorage.removeItem("rk_admin_token");showStatus("Session expired. Please sign in again.",true);$("adminTools").classList.add("hidden")}}
+}
+$("loginBtn").addEventListener("click",async()=>{
+  try{const result=await api("/auth/login",{method:"POST",body:JSON.stringify({email:$("adminEmail").value,password:$("adminPassword").value})});adminToken=result.token;localStorage.setItem("rk_admin_token",adminToken);$("adminEmail").value=result.email;$("adminPassword").value="";await updateAdminUI()}
+  catch(e){showStatus(e.message,true)}
+});
+$("logoutBtn").addEventListener("click",()=>{adminToken="";localStorage.removeItem("rk_admin_token");$("adminEmail").disabled=false;$("adminEmail").value="";$("adminPassword").classList.remove("hidden");$("adminTools").classList.add("hidden");$("loginBtn").classList.remove("hidden");$("logoutBtn").classList.add("hidden");loadGallery();loadProjects();showStatus("You have been logged out.")});
+$("uploadBtn").addEventListener("click",async()=>{
+  const files=[...$("mediaFiles").files];if(!files.length){showStatus("Please choose photos or videos.",true);return}
+  const fd=new FormData();files.forEach(f=>fd.append("files",f));
+  try{await api("/media",{method:"POST",body:fd});showStatus("Media uploaded successfully.");$("mediaFiles").value="";await loadGallery()}
+  catch(e){showStatus(e.message,true)}
+});
+$("addProjectBtn").addEventListener("click",async()=>{
+  try{await api("/projects",{method:"POST",body:JSON.stringify({title:$("projectTitle").value,description:$("projectDescription").value,link:$("projectLink").value})});$("projectTitle").value="";$("projectDescription").value="";$("projectLink").value="";showStatus("Project added.");await loadProjects()}
+  catch(e){showStatus(e.message,true)}
+});
+$("contactForm").addEventListener("submit",async e=>{
+  e.preventDefault();$("contactStatus").textContent="Sending...";
+  try{await api("/enquiries",{method:"POST",body:JSON.stringify({name:$("name").value,email:$("email").value,message:$("message").value})});$("contactStatus").textContent="Thank you! Your enquiry has been saved.";e.target.reset()}
+  catch(err){$("contactStatus").textContent=err.message}
+});
+(async()=>{try{const health=await api("/health");showStatus("Website backend connected. Database: "+health.database)}catch(e){showStatus("Backend is not connected yet. Deploy the Node service and connect PostgreSQL.",true)}await loadProfile();await loadGallery();await loadProjects();await updateAdminUI()})();
 </script></body></html>
