@@ -127,14 +127,14 @@ app.post("/api/enquiries", async (req, res) => {
   if (!name || name.length > 120 || !message || message.length > 5000 || email.length > 254)
     return res.status(400).json({ error: "Please enter a valid name, email and message." });
   const { rows } = await pool.query(
-    "INSERT INTO enquiries(name,email,message) VALUES($1,$2,$3) RETURNING id,created_at",
+    "INSERT INTO enquiries(customer_name,email,message) VALUES($1,$2,$3) RETURNING id,created_at",
     [name, email || null, message]
   );
   res.status(201).json({ ok: true, enquiry: rows[0] });
 });
 
 app.get("/api/enquiries", requireAdmin, async (req, res) => {
-  const { rows } = await pool.query("SELECT id,name,email,message,created_at FROM enquiries ORDER BY created_at DESC LIMIT 200");
+  const { rows } = await pool.query("SELECT id,customer_name AS name,email,message,created_at FROM enquiries ORDER BY created_at DESC LIMIT 200");
   res.json(rows);
 });
 app.delete("/api/enquiries/:id", requireAdmin, async (req, res) => {
