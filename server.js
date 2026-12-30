@@ -30,6 +30,8 @@ const pool = new Pool({
 });
 
 app.disable("x-powered-by");
+// Render runs behind a trusted reverse proxy; required for secure client IP handling.
+app.set("trust proxy", 1);
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" }, contentSecurityPolicy: false }));
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: false, limit: "1mb" }));
