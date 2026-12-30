@@ -133,6 +133,18 @@ app.post("/api/enquiries", async (req, res) => {
   res.status(201).json({ ok: true, enquiry: rows[0] });
 });
 
+
+app.get("/api/admin/overview", requireAdmin, async (req, res) => {
+  const [projects, media, enquiries, health] = await Promise.all([
+    pool.query("SELECT COUNT(*)::int AS count FROM projects"),
+    pool.query("SELECT COUNT(*)::int AS count FROM portfolio_media WHERE media_kind <> 'profile'"),
+    pool.query("SELECT COUNT(*)::int AS count FROM enquiries"),
+    pool.query("SELECT 1")
+  ]);
+  res.set("Cache-Control", "no-store");
+  res.json({ projects: projects.rows[0].count, media: media.rows[0].count, enquiries: enquiries.rows[0].count, database: health.rows.length ? "connected" : "unknown" });
+});
+
 app.get("/api/enquiries", requireAdmin, async (req, res) => {
   const { rows } = await pool.query("SELECT id,customer_name AS name,email,message,created_at FROM enquiries ORDER BY created_at DESC LIMIT 200");
   res.json(rows);
