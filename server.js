@@ -34,7 +34,11 @@ app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" }, contentS
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: false, limit: "1mb" }));
 app.use("/api/auth/login", rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false }));
-app.use(express.static(path.join(__dirname), { index: "index.html" }));
+app.use((req, res, next) => {
+  if (/^\\/(server\\.js|package(-lock)?\\.json|database-schema\\.sql|README\\.md|\\.env\\.example)$/i.test(req.path)) return res.sendStatus(404);
+  next();
+});
+app.use(express.static(path.join(__dirname), { index: "index.html", dotfiles: "deny" }));
 
 async function initDb() {
   await pool.query(`
