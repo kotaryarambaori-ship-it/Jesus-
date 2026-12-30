@@ -95,10 +95,10 @@ function requireAdmin(req, res, next) {
 
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 15 * 1024 * 1024, files: 8 },
+  limits: { fileSize: 50 * 1024 * 1024, files: 8 },
   fileFilter: (req, file, cb) => {
-    const ok = /^(image\/(jpeg|png|gif|webp)|video\/(mp4|webm|quicktime))$/.test(file.mimetype);
-    cb(ok ? null : new Error("Only JPG, PNG, GIF, WEBP, MP4, WEBM or MOV files are allowed."), ok);
+    const ok = /^(image\/(jpeg|png|gif|webp)|video\/(mp4|webm|quicktime|3gpp|3gpp2|x-matroska))$/.test(file.mimetype);
+    cb(ok ? null : new Error("Allowed formats: JPG, PNG, GIF, WEBP, MP4, WEBM, MOV and 3GP. Maximum 50 MB per file."), ok);
   }
 });
 
